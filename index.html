@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rich Text Editor</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#f8fafc;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+.editor{background:white;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,0.1);width:100%;max-width:600px;overflow:hidden}
+.toolbar{background:#f1f5f9;padding:8px;display:flex;gap:6px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
+.toolbar button{padding:6px 10px;background:white;border:1px solid #cbd5e1;border-radius:4px;cursor:pointer;font-size:14px}
+.toolbar button:hover{background:#e2e8f0}
+.toolbar button.active{background:#3b82f6;color:white;border-color:#3b82f6}
+.content{min-height:300px;padding:15px;outline:none;font-size:15px;line-height:1.6}
+.btns{padding:10px;background:#f8fafc;border-top:1px solid #e2e8f0;text-align:right}
+.export{padding:8px 12px;background:#10b981;color:white;border:none;border-radius:6px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="editor">
+  <div class="toolbar">
+    <button onclick="cmd('bold')"><b>B</b></button>
+    <button onclick="cmd('italic')"><i>I</i></button>
+    <button onclick="cmd('underline')"><u>U</u></button>
+    <button onclick="cmd('strikeThrough')"><s>S</s></button>
+    <button onclick="cmd('insertUnorderedList')">• Ro'yxat</button>
+    <button onclick="cmd('insertOrderedList')">1. Ro'yxat</button>
+    <button onclick="cmd('justifyLeft')">⬅️</button>
+    <button onclick="cmd('justifyCenter')">⏺️</button>
+    <button onclick="cmd('justifyRight')">➡️</button>
+  </div>
+  <div class="content" id="editor" contenteditable="true">Bu yerda yozing... <b>Qalin</b>, <i>Kursiv</i> va boshqa formatlarni sinab ko'ring.</div>
+  <div class="btns"><button class="export" onclick="exportHTML()">📤 HTML Export</button></div>
+</div>
+<script>
+function cmd(c){document.execCommand(c,false,null)}
+function exportHTML(){
+  const blob=new Blob([`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Export</title></head><body>${document.getElementById('editor').innerHTML}</body></html>`],{type:'text/html'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='document.html';a.click();
+}
+</script>
+</body>
+</html>
